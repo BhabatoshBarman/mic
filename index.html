@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Live Audio Pro</title>
+  <title>Live Audio Pro v3.5</title>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#090a0f">
   
@@ -11,6 +11,15 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <style>
+    /* ৮. কালার থিম সিমপ্লিফাই (Point 8) */
+    :root {
+      --primary: #00E5FF;
+      --accent: #6C63FF;
+      --bg: #090A0F;
+      --card-bg: rgba(20, 22, 30, 0.5);
+      --border: rgba(255, 255, 255, 0.05);
+    }
+
     * {
       box-sizing: border-box;
       font-family: 'Poppins', sans-serif;
@@ -20,7 +29,7 @@
     body {
       margin: 0;
       padding: 0;
-      background: #090a0f;
+      background: var(--bg);
       color: #f5f6fa;
       display: flex;
       justify-content: center;
@@ -29,40 +38,82 @@
       overflow: hidden;
     }
 
-    /* আপনি যেভাবে চেয়েছেন: Animated RGB Floating Background Glow */
+    /* ২টি প্রফেশনাল গ্লো ইফেক্ট ব্যাকগ্রাউন্ড */
     body::before {
       content: '';
       position: fixed;
-      top: -100px;
-      left: -100px;
-      width: 300px;
-      height: 300px;
-      background: #00ffff;
-      filter: blur(120px);
+      top: -150px;
+      left: -150px;
+      width: 400px;
+      height: 400px;
+      background: var(--primary);
+      filter: blur(150px);
       border-radius: 50%;
       z-index: -1;
-      animation: floatGlow 10s infinite alternate ease-in-out;
+      opacity: 0.3;
     }
     body::after {
       content: '';
       position: fixed;
-      bottom: -100px;
-      right: -100px;
-      width: 300px;
-      height: 300px;
-      background: #ff00ff;
-      filter: blur(120px);
+      bottom: -150px;
+      right: -150px;
+      width: 400px;
+      height: 400px;
+      background: var(--accent);
+      filter: blur(150px);
       border-radius: 50%;
       z-index: -1;
-      animation: floatGlow 12s infinite alternate-reverse ease-in-out;
+      opacity: 0.3;
     }
 
-    @keyframes floatGlow {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(80px, 50px) scale(1.3); }
+    /* ৯. Welcome Splash Animation Screen (Point 9) */
+    #splashScreen {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+    }
+    #splashScreen h2 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+    }
+    .splash-loader {
+      width: 180px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+    }
+    .splash-bar {
+      width: 0%;
+      height: 100%;
+      background: var(--primary);
+      box-shadow: 0 0 10px var(--primary);
+      animation: loadProgress 1.8s forwards cubic-bezier(0.1, 0.8, 0.3, 1);
+    }
+    .splash-status {
+      font-size: 11px;
+      color: #626875;
+      margin-top: 10px;
+    }
+    @keyframes loadProgress {
+      0% { width: 0%; }
+      40% { width: 60%; }
+      100% { width: 100%; }
     }
 
-    /* App Shell Container */
+    /* Main Container */
     .app-container {
       width: 100%;
       max-width: 440px;
@@ -70,275 +121,395 @@
       display: flex;
       flex-direction: column;
       position: relative;
-      background: rgba(9, 10, 15, 0.75);
-      backdrop-filter: blur(30px);
+      background: rgba(9, 10, 15, 0.6);
+      backdrop-filter: blur(40px);
     }
 
-    /* ১. টপ হেডার (Header Style) */
     .app-header {
-      padding: 16px 20px;
+      padding: 20px 24px 10px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     }
     .app-header h1 {
       margin: 0;
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 700;
-      letter-spacing: 0.5px;
-      background: linear-gradient(135deg, #00ffff 0%, #ff00ff 100%);
+      letter-spacing: 1px;
+      background: linear-gradient(135deg, #fff 0%, #cbd0dc 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .status-badge {
+
+    .app-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0 20px 100px 20px;
+    }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* ১. Dashboard Style Hero Card (Point 1) */
+    .hero-dashboard {
+      background: linear-gradient(135deg, rgba(20, 22, 30, 0.7) 0%, rgba(10, 11, 15, 0.9) 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.4);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-dashboard::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--primary), transparent);
+    }
+    .hero-title {
       font-size: 11px;
-      background: rgba(255, 255, 255, 0.05);
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .hero-device-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .hero-device-row i {
+      width: 20px;
+      font-size: 14px;
+      color: #8a90a0;
+    }
+    .hero-device-row span {
+      font-weight: 500;
+      color: #fff;
+    }
+    .hero-live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(255,255,255,0.04);
       padding: 4px 10px;
       border-radius: 20px;
       color: #8a90a0;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      margin-top: 5px;
     }
-    .status-badge.active {
-      color: #00ffff;
-      box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+    .hero-live-badge.live {
+      color: var(--primary);
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.15);
     }
-    .status-badge .dot {
+    .hero-live-badge .dot {
       width: 6px;
       height: 6px;
       background: #8a90a0;
       border-radius: 50%;
     }
-    .status-badge.active .dot {
-      background: #00ffff;
-      animation: pulse 1.5s infinite;
+    .hero-live-badge.live .dot {
+      background: var(--primary);
+      animation: pulseGlow 1.5s infinite alternate;
     }
 
-    @keyframes pulse {
-      0% { opacity: 0.4; }
-      50% { opacity: 1; }
-      100% { opacity: 0.4; }
-    }
-
-    /* মেইন স্ক্রিন কন্টেন্ট এরিয়া (Scrollable) */
-    .app-content {
-      flex: 1;
-      overflow-y: auto;
-      padding: 16px;
-      padding-bottom: 90px; /* Navigation Bar Space */
-    }
-
-    /* ট্যাব ম্যানেজমেন্ট */
-    .tab-content { display: none; }
-    .tab-content.active { display: block; }
-
-    /* ২. বড় ৩ডি সার্কুলার লাইভ মাইক বাটন (BIG MIC BUTTON) */
-    .mic-button-wrapper {
+    /* ২ ও ৩. Circular Canvas Audio Visualizer + Premium Mic Button (Point 2, 3) */
+    .visualizer-outer-container {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      margin: 10px auto 20px auto;
       display: flex;
-      flex-direction: column;
-      align-items: center;
       justify-content: center;
-      margin: 20px 0;
+      align-items: center;
+    }
+    #circularVisualizer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+    .btn-mic-container {
+      position: relative;
+      width: 110px;
+      height: 110px;
+      z-index: 2;
     }
     .btn-mic {
-      width: 140px;
-      height: 140px;
+      width: 100%;
+      height: 100%;
       border-radius: 50%;
       border: none;
-      background: linear-gradient(135deg, #202430 0%, #10121a 100%);
-      color: #00ffff;
-      font-size: 40px;
+      background: linear-gradient(135deg, #1b1e28 0%, #0a0b10 100%);
+      color: #fff;
+      font-size: 32px;
       cursor: pointer;
       display: flex;
       justify-content: center;
       align-items: center;
-      position: relative;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.5),
-                  inset 0 2px 3px rgba(255,255,255,0.1),
-                  inset 0 -4px 10px rgba(0,0,0,0.6);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5), inset 0 2px 3px rgba(255,255,255,0.05);
       transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
-    /* রানিং অবস্থায় ৩ডি আরজিবি গ্লো */
     .btn-mic.playing {
-      background: linear-gradient(135deg, #ff00ff, #00ffff);
+      background: linear-gradient(135deg, var(--accent), var(--primary));
       color: #090a0f;
-      box-shadow: 0 0 30px #00ffff, 0 0 60px #ff00ff, inset 0 2px 4px rgba(255,255,255,0.4);
+      box-shadow: 0 0 30px rgba(0, 229, 255, 0.4);
     }
-    .btn-mic:active { transform: scale(0.95); }
     
-    .mic-label {
-      margin-top: 12px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      color: #cbd0dc;
+    /* Animated Rings */
+    .mic-ring {
+      position: absolute;
+      inset: -10px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(0, 225, 255, 0.2);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .btn-mic.playing ~ .ring-1 { animation: pulseRing 2s infinite linear; }
+    .btn-mic.playing ~ .ring-2 { animation: pulseRing 2s infinite linear 0.6s; }
+    .btn-mic.playing ~ .ring-3 { animation: pulseRing 2s infinite linear 1.2s; }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.9); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: scale(1.4); opacity: 0; }
     }
 
-    #latencyText {
-      font-size: 13px;
-      color: #00ffff;
-      margin-top: 4px;
-      font-weight: 500;
-    }
-
-    /* ৩. অ্যানিমেটেড অডিও বারস ভিইউ মিটার (VU METER UPGRADE) */
-    .vu-bars-container {
-      display: flex;
-      justify-content: center;
-      align-items: flex-end;
-      gap: 3px;
-      height: 35px;
-      margin: 15px 0;
-    }
-    .vu-bar {
-      width: 4px;
-      height: 5px;
-      background: rgba(255,255,255,0.1);
-      border-radius: 2px;
-      transition: height 0.05s ease;
-    }
-
-    /* ৪. কুইক কন্ট্রোলস গ্রিড (Quick Controls Grid) */
-    .controls-grid {
+    /* ৪. Card Style Quick Preset Buttons (Point 4) */
+    .preset-dashboard-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 20px;
     }
-
-    /* গ্লাস-মরফিজম ফ্লোটিং কার্ড */
-    .glass-card {
-      background: rgba(20, 22, 30, 0.6);
-      border: 1px solid rgba(255, 255, 255, 0.04);
+    .quick-card-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 12px 14px;
-      box-shadow: 0 8px 16px rgba(0,0,0,0.3);
-    }
-
-    .glass-card label {
+      padding: 14px;
       display: flex;
       align-items: center;
-      gap: 6px;
-      font-size: 11px;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+    .quick-card-btn i {
+      font-size: 20px;
+      color: var(--primary);
+      background: rgba(0, 229, 255, 0.05);
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .quick-card-info {
+      display: flex;
+      flex-direction: column;
+    }
+    .quick-card-title {
+      font-size: 13px;
       font-weight: 600;
-      color: #8a90a0;
-      margin-bottom: 6px;
-      text-transform: uppercase;
+      color: #fff;
+    }
+    .quick-card-desc {
+      font-size: 10px;
+      color: #626875;
+    }
+    .quick-card-btn.active-preset {
+      background: linear-gradient(135deg, rgba(108,99,255,0.15), rgba(0,229,255,0.05));
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      box-shadow: 0 4px 15px rgba(0,229,255,0.1);
+    }
+    .quick-card-btn.active-preset i {
+      background: var(--primary);
+      color: #090a0f;
     }
 
-    select, input[type="range"] {
+    /* ৭. Live Statistics Card Panel (Point 7) */
+    .stats-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+    }
+    .stat-label {
+      font-size: 10px;
+      color: #626875;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .stat-val {
+      font-size: 12px;
+      font-weight: 500;
+      color: #cbd0dc;
+      margin-top: 2px;
+    }
+
+    /* Hardware Control Row */
+    .controls-row-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 15px;
+    }
+    .glass-input-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .glass-input-card label {
+      display: block;
+      font-size: 10px;
+      color: #626875;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+    select {
       width: 100%;
-      background: #14161d;
+      background: #12131a;
       color: #fff;
-      border: 1px solid rgba(255,255,255,0.05);
+      border: none;
       border-radius: 8px;
-      padding: 8px;
-      font-size: 13px;
+      padding: 6px;
+      font-size: 12px;
       outline: none;
     }
 
-    /* ৫. কলাপসিবল অ্যাডভান্সড প্যানেল (Advanced ▼) */
+    /* ৫. Equalizer Page & Custom Premium Sliders (Point 5) */
+    .eq-container {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 15px;
+    }
+    .slider-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .slider-main-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd0dc;
+    }
+    .slider-live-value {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      background: #12131a;
+      border-radius: 3px;
+      outline: none;
+      margin-bottom: 18px;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid var(--primary);
+      cursor: pointer;
+      box-shadow: 0 0 8px var(--primary);
+    }
+
+    /* Advanced Settings Panel */
     .advanced-toggle {
       width: 100%;
       padding: 10px;
       background: transparent;
       border: none;
-      color: #ff00ff;
-      font-size: 13px;
-      font-weight: 600;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 500;
       cursor: pointer;
       display: flex;
       justify-content: center;
       align-items: center;
       gap: 6px;
-      margin-top: 10px;
     }
+    .advanced-content { display: none; margin-top: 10px; }
+    .advanced-content.show { display: block; }
 
-    .advanced-content {
-      display: none;
-      margin-top: 10px;
-    }
-    .advanced-content.show {
-      display: block;
-      animation: slideDown 0.3s ease-out;
-    }
-
-    @keyframes slideDown {
-      from { opacity: 0; transform: translateY(-10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* স্লাইডার কাস্টমাইজেশন */
-    input[type="range"] {
-      -webkit-appearance: none;
-      height: 6px;
-      background: #090a0f;
-      padding: 0;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #fff;
-      box-shadow: 0 0 10px rgba(255,255,255,0.5);
-      cursor: pointer;
-    }
-
-    /* বড় রেকর্ড বাটন */
-    .btn-record {
+    /* Studio & Button Configuration */
+    .btn-studio {
       width: 100%;
       padding: 14px;
       background: linear-gradient(135deg, #ff0055 0%, #990033 100%);
       color: white;
       border: none;
-      border-radius: 12px;
+      border-radius: 14px;
       font-weight: 600;
-      font-size: 14px;
+      font-size: 13px;
       cursor: pointer;
-      box-shadow: 0 4px 15px rgba(255, 0, 85, 0.3);
     }
-    .btn-record.recording {
+    .btn-studio.recording {
       animation: pulseRecord 1.5s infinite alternate;
     }
     @keyframes pulseRecord {
-      from { box-shadow: 0 4px 15px rgba(255, 0, 85, 0.3); }
-      to { box-shadow: 0 4px 25px rgba(255, 0, 85, 0.6); }
+      from { opacity: 0.8; } to { opacity: 1; box-shadow: 0 0 15px rgba(255,0,85,0.4); }
     }
 
-    /* ৬. বটম নেভিগেশন বার (Bottom Navigation Bar) */
+    /* ৬. Floating Bottom Navigation (Point 6) */
     .bottom-nav {
       position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 70px;
-      background: rgba(14, 16, 22, 0.9);
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      height: 66px;
+      background: rgba(20, 22, 30, 0.6);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 24px;
       display: flex;
       justify-content: space-around;
       align-items: center;
-      z-index: 10;
+      z-index: 999;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
     }
     .nav-item {
       display: flex;
       flex-direction: column;
       align-items: center;
-      color: #626875;
+      color: #525866;
       background: transparent;
       border: none;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 500;
       cursor: pointer;
       gap: 4px;
       transition: color 0.2s;
     }
-    .nav-item i { font-size: 20px; }
+    .nav-item i { font-size: 18px; }
     .nav-item.active {
-      color: #00ffff;
-      text-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
+      color: var(--primary);
     }
 
     .status-bar { text-align: center; font-size: 11px; color: #444955; margin-top: 15px;}
@@ -346,125 +517,194 @@
 </head>
 <body>
 
+<div id="splashScreen">
+  <h2>LIVE AUDIO PRO</h2>
+  <div class="splash-loader"><div class="splash-bar"></div></div>
+  <div class="splash-status">Loading Studio Audio Engine...</div>
+</div>
+
 <div class="app-container">
   
   <div class="app-header">
     <h1>LIVE AUDIO PRO</h1>
-    <div class="status-badge" id="liveStatus">
-      <div class="dot"></div> <span id="statusTxt">Ready</span>
-    </div>
+    <div style="font-size:11px; color:var(--primary); font-weight:600;"><i class="fa-solid fa-bolt"></i> STUDIO PWA</div>
   </div>
 
   <div class="app-content">
     
     <div id="homeTab" class="tab-content active">
       
-      <div class="mic-button-wrapper">
-        <button class="btn-mic" id="startBtn">
+      <div class="hero-dashboard">
+        <div class="hero-title">Connected Stream Hardware</div>
+        <div class="hero-device-row">
           <i class="fa-solid fa-microphone"></i>
-        </button>
-        <div class="mic-label">LIVE MIC</div>
-        <div id="latencyText">Latency: -- ms</div>
+          <span>Mic: <span id="lblMic" style="color:#fff;">Not Connected</span></span>
+        </div>
+        <div class="hero-device-row">
+          <i class="fa-solid fa-volume-high"></i>
+          <span>Speaker: <span id="lblSpeaker" style="color:#fff;">Default Speaker</span></span>
+        </div>
+        <div class="hero-live-badge" id="heroBadge">
+          <div class="dot"></div> <span id="lblLiveStatus">● LIVE READY</span>
+        </div>
       </div>
 
-      <div class="vu-bars-container" id="vuBars">
+      <div class="visualizer-outer-container">
+        <canvas id="circularVisualizer"></canvas>
+        <div class="btn-mic-container">
+          <button class="btn-mic" id="startBtn">
+            <i class="fa-solid fa-microphone"></i>
+          </button>
+          <div class="mic-ring ring-1"></div>
+          <div class="mic-ring ring-2"></div>
+          <div class="mic-ring ring-3"></div>
         </div>
+      </div>
 
-      <div class="controls-grid">
-        <div class="glass-card">
-          <label><i class="fa-solid fa-volume-high"></i> Gain (Volume)</label>
-          <input type="range" id="gainSlider" min="0" max="4" step="0.1" value="1">
+      <div class="preset-dashboard-grid">
+        <div class="quick-card-btn" onclick="triggerQuickPreset('speech', this)">
+          <i class="fa-solid fa-comment-dots"></i>
+          <div class="quick-card-info">
+            <span class="quick-card-title">Speech</span>
+            <span class="quick-card-desc">Clear Voice</span>
+          </div>
         </div>
-        <div class="glass-card">
-          <label><i class="fa-solid fa-sliders"></i> Sound Preset</label>
-          <select id="presetSelect">
-            <option value="speech">Clear Speech</option>
-            <option value="child">👦 Child Voice</option>
-            <option value="female">👩 Female Voice</option>
-            <option value="male">👨 Male Voice</option>
-            <option value="senior">👴 Senior Voice</option>
-            <option value="robot">🤖 Robot</option>
-            <option value="deep">🦁 Deep Voice</option>
-            <option value="stage">Stage Performance</option>
-            <option value="singing">Singing Mode</option>
-            <option value="meeting">Conference Room</option>
-            <option value="announcement">PA Announcement</option>
-          </select>
+        <div class="quick-card-btn" onclick="triggerQuickPreset('singing', this)">
+          <i class="fa-solid fa-music"></i>
+          <div class="quick-card-info">
+            <span class="quick-card-title">Singing</span>
+            <span class="quick-card-desc">Stage Mode</span>
+          </div>
         </div>
-        <div class="glass-card">
-          <label><i class="fa-solid fa-microchip"></i> Mic Mode</label>
+        <div class="quick-card-btn" onclick="triggerQuickPreset('announcement', this)">
+          <i class="fa-solid fa-bullhorn"></i>
+          <div class="quick-card-info">
+            <span class="quick-card-title">PA Mode</span>
+            <span class="quick-card-desc">Public Room</span>
+          </div>
+        </div>
+        <div class="quick-card-btn" onclick="triggerQuickPreset('robot', this)">
+          <i class="fa-solid fa-robot"></i>
+          <div class="quick-card-info">
+            <span class="quick-card-title">Robot</span>
+            <span class="quick-card-desc">FX Core</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-panel">
+        <div class="stat-item">
+          <span class="stat-label">Sample Rate</span>
+          <span class="stat-val" id="statSampleRate">48.0 kHz</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Latency Monitor</span>
+          <span class="stat-val" id="statLatency">-- ms</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Recording State</span>
+          <span class="stat-val" id="statRecord">OFF</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Output Device</span>
+          <span class="stat-val" id="statOutput">Default Device</span>
+        </div>
+      </div>
+
+      <div class="controls-row-grid">
+        <div class="glass-input-card">
+          <label>Audio Source</label>
+          <select id="audioSource"><option>Searching...</option></select>
+        </div>
+        <div class="glass-input-card">
+          <label>Output Driver</label>
+          <select id="audioOutput"><option value="default">Default Speaker</option></select>
+        </div>
+      </div>
+
+      <div class="glass-input-card" style="margin-bottom:12px; display: flex; align-items:center; justify-content:space-between;">
+        <label style="margin:0;">Global Gain Multiplier</label>
+        <input type="range" id="gainSlider" min="0" max="4" step="0.1" value="1" style="width:50%; margin:0;">
+      </div>
+
+      <button class="advanced-toggle" id="advToggle">
+        Advanced Hardware Core <i class="fa-solid fa-chevron-down"></i>
+      </button>
+
+      <div class="advanced-content" id="advContent">
+        <div class="glass-input-card" style="margin-bottom:10px;">
+          <label>Compressor Threshold</label>
+          <input type="range" id="compressorSlider" min="-50" max="0" value="-24" style="margin:0;">
+        </div>
+        <div class="glass-input-card">
+          <label>Noise Filter Preset</label>
           <select id="micMode">
             <option value="normal">Studio Raw (Fast)</option>
             <option value="noise">Noise Reduction</option>
             <option value="speech">Echo Suppress</option>
           </select>
         </div>
-        <div class="glass-card">
-          <label><i class="fa-solid fa-wave-square"></i> Echo Level</label>
-          <input type="range" id="echoSlider" min="0" max="0.8" step="0.05" value="0">
-        </div>
-      </div>
-
-      <button class="advanced-toggle" id="advToggle">
-        Advanced Hardware Settings <i class="fa-solid fa-chevron-down"></i>
-      </button>
-
-      <div class="advanced-content" id="advContent">
-        <div class="glass-card" style="margin-bottom: 12px;">
-          <label>Compressor Threshold</label>
-          <input type="range" id="compressorSlider" min="-50" max="0" value="-24">
-        </div>
-        <div class="glass-card" style="margin-bottom: 12px;">
-          <label>Stereo Balance (Pan)</label>
-          <input type="range" id="panSlider" min="-1" max="1" step="0.1" value="0">
-        </div>
-        <div class="glass-card">
-          <label>Noise Gate Threshold</label>
-          <input type="range" id="gateSlider" min="-100" max="-20" value="-60">
-        </div>
       </div>
 
     </div>
 
     <div id="eqTab" class="tab-content">
-      <h3 style="color:#ff00ff; margin-top: 5px;"><i class="fa-solid fa-compact-disc"></i> Voice Equalizer Tuning</h3>
-      <p style="font-size:12px; color:#8a90a0; margin-bottom:20px;">আপনার গলার আওয়াজ চিকন বা মোটা করার জন্য ফাইন টিউনিং করুন।</p>
+      <h3 style="color:var(--primary); margin-top:10px;"><i class="fa-solid fa-sliders"></i> Master Equalizer</h3>
+      <p style="font-size:11px; color:#626875; margin-bottom:20px;">ফাইন টিউনিং করুন প্রতিটি ব্যান্ডের প্রফেশনাল সাউন্ড সিগন্যাল।</p>
       
-      <div class="glass-card" style="margin-bottom: 16px;">
-        <label style="color:#ff4e50;">Bass (গলা গম্ভীর ও মোটা করা)</label>
-        <input type="range" id="bassSlider" min="-20" max="20" step="1" value="0" style="accent-color:#ff4e50;">
+      <div class="eq-container">
+        <div class="slider-header-row">
+          <span class="slider-main-title">Bass (গলা গম্ভীর ও মোটা করা)</span>
+          <span class="slider-live-value" id="valBass">0 dB</span>
+        </div>
+        <input type="range" id="bassSlider" min="-20" max="20" step="1" value="0">
+
+        <div class="slider-header-row">
+          <span class="slider-main-title">Mid Tone (ভোকাল স্পষ্টতা)</span>
+          <span class="slider-live-value" id="valMid">0 dB</span>
+        </div>
+        <input type="range" id="midSlider" min="-20" max="20" step="1" value="0">
+
+        <div class="slider-header-row">
+          <span class="slider-main-title">Treble (গলা চিকন ও শার্প করা)</span>
+          <span class="slider-live-value" id="valTreble">0 dB</span>
+        </div>
+        <input type="range" id="trebleSlider" min="-20" max="20" step="1" value="0">
+
+        <div class="slider-header-row">
+          <span class="slider-main-title">Echo Feedback Space</span>
+          <span class="slider-live-value" id="valEcho">0%</span>
+        </div>
+        <input type="range" id="echoSlider" min="0" max="0.8" step="0.05" value="0">
       </div>
-      
-      <div class="glass-card" style="margin-bottom: 16px;">
-        <label style="color:#f9d423;">Mid Tone (ভোকাল ও সাউন্ডের স্পষ্টতা)</label>
-        <input type="range" id="midSlider" min="-20" max="20" step="1" value="0" style="accent-color:#f9d423;">
-      </div>
-      
-      <div class="glass-card" style="margin-bottom: 16px;">
-        <label style="color:#e14eca;">Treble (গলা চিকন ও শার্প করা)</label>
-        <input type="range" id="trebleSlider" min="-20" max="20" step="1" value="0" style="accent-color:#e14eca;">
+
+      <div class="glass-input-card">
+        <label>Master Presets Mirror</label>
+        <select id="presetSelect">
+          <option value="speech">Clear Speech</option>
+          <option value="singing">Singing Mode</option>
+          <option value="announcement">PA Announcement</option>
+          <option value="robot">🤖 Robot Core</option>
+          <option value="child">👦 Child Voice</option>
+          <option value="female">👩 Female Voice</option>
+          <option value="male">👨 Male Voice</option>
+        </select>
       </div>
     </div>
 
     <div id="recordTab" class="tab-content">
-      <h3 style="color:#00ffff; margin-top: 5px;"><i class="fa-solid fa-circle-dot"></i> Studio Output & Record</h3>
-      <p style="font-size:12px; color:#8a90a0; margin-bottom:20px;">অডিওর ইনপুট-আউটপুট রুট সেট করুন এবং সরাসরি পারফরম্যান্স রেকর্ড করুন।</p>
+      <h3 style="color:var(--accent); margin-top:10px;"><i class="fa-solid fa-circle-dot"></i> Studio Engine</h3>
+      <p style="font-size:11px; color:#626875; margin-bottom:20px;">হাই-ডেফিনিশন স্টুডিও সেশন ট্র্যাকার এবং রেকর্ডার।</p>
 
-      <div class="glass-card" style="margin-bottom: 16px;">
-        <label>🎤 Audio Input Hardware</label>
-        <select id="audioSource"><option>Searching...</option></select>
-      </div>
+      <button class="btn-studio" id="refreshDevices" style="margin-bottom:15px; background:#1a1c24; color:#fff;">
+        <i class="fa-solid fa-rotate"></i> 🔄 Refresh Connected Hardware
+      </button>
 
-      <div class="glass-card" style="margin-bottom: 25px;">
-        <label>🔊 Audio Output Hardware</label>
-        <select id="audioOutput"><option value="default">Default Device Speaker</option></select>
-      </div>
-
-      <button class="btn-record" id="recordBtn">
-        <i class="fa-solid fa-microphone-lines"></i> START HQ RECORDING
+      <button class="btn-studio" id="recordBtn">
+        <i class="fa-solid fa-circle"></i> START HQ CAPTURE
       </button>
       
-      <div class="status-bar" id="statusText">System initialized successfully.</div>
+      <div class="status-bar" id="statusText" style="margin-top:20px;">System operational.</div>
     </div>
 
   </div>
